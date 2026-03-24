@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfólio de Aprendizagem – HTML5 + CSS</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --surface2: #1c1c28;
+    --accent: #f5c542;
+    --accent2: #e05a2b;
+    --text: #e8e8f0;
+    --muted: #7a7a9a;
+    --green: #3dd68c;
+    --blue: #4fa3e0;
+    --border: rgba(245,197,66,0.15);
+    --mono: 'Space Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── GRID BG ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(245,197,66,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,197,66,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 0 2rem;
+    display: flex; align-items: center; gap: 0;
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+    padding: 1rem 0;
+    margin-right: auto;
+    letter-spacing: 0.05em;
+  }
+  .nav-tabs {
+    display: flex; gap: 0;
+  }
+  .nav-tab {
+    background: none; border: none;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 1rem 1.1rem;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .nav-tab:hover { color: var(--text); }
+  .nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    padding: 5rem 2rem 4rem;
+    max-width: 900px; margin: 0 auto;
+    z-index: 1;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0.3rem 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 1rem;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+
+  /* Progress bar */
+  .progress-bar-wrap {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1rem 1.5rem;
+    max-width: 560px;
+    margin-bottom: 2rem;
+  }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-family: var(--mono); font-size: 0.72rem;
+    color: var(--muted); margin-bottom: 0.6rem;
+  }
+  .progress-track {
+    height: 6px; background: var(--bg);
+    border-radius: 3px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--accent);
+    border-radius: 3px;
+    transition: width 0.6s ease;
+  }
+  .xp-badges {
+    display: flex; gap: 0.6rem; flex-wrap: wrap;
+    margin-top: 0.8rem;
+  }
+  .badge {
+    font-family: var(--mono); font-size: 0.65rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    letter-spacing: 0.06em;
+  }
+  .badge.earned { background: rgba(61,214,140,0.15); color: var(--green); border: 1px solid var(--green); }
+  .badge.locked { background: var(--surface); color: var(--muted); border: 1px solid var(--surface2); }
+
+  /* ── SECTIONS ── */
+  .section {
+    display: none;
+    max-width: 900px; margin: 0 auto;
+    padding: 2rem 2rem 5rem;
+    position: relative; z-index: 1;
+    animation: fadeIn 0.3s ease;
+  }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+
+  .section-title {
+    font-size: 1.5rem; font-weight: 800;
+    margin-bottom: 0.4rem;
+  }
+  .section-title span { color: var(--accent); }
+  .section-sub {
+    color: var(--muted); font-family: var(--mono);
+    font-size: 0.75rem; letter-spacing: 0.08em;
+    margin-bottom: 2rem;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.5rem;
+    margin-bottom: 1.2rem;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: rgba(245,197,66,0.35); }
+  .card h3 {
+    font-size: 1rem; font-weight: 600;
+    margin-bottom: 0.6rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .card h3 .icon { font-size: 1.1rem; }
+  .card p, .card li {
+    color: var(--muted); font-size: 0.9rem;
+    line-height: 1.7;
+  }
+  .card ul { padding-left: 1.2rem; }
+  .card ul li { margin-bottom: 0.3rem; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  @media(max-width:640px){ .two-col { grid-template-columns: 1fr; } }
+
+  /* ── CODE BLOCKS ── */
+  .code-block {
+    background: #080810;
+    border: 1px solid rgba(79,163,224,0.2);
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 1.2rem 0;
+  }
+  .code-header {
+    background: var(--surface2);
+    padding: 0.5rem 1rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid rgba(79,163,224,0.1);
+  }
+  .code-header span {
+    font-family: var(--mono); font-size: 0.7rem;
+    color: var(--blue); letter-spacing: 0.08em;
+  }
+  .copy-btn {
+    background: none; border: 1px solid var(--border);
+    color: var(--muted); font-family: var(--mono);
+    font-size: 0.65rem; padding: 0.2rem 0.7rem;
+    cursor: pointer; border-radius: 2px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .copy-btn.copied { color: var(--green); border-color: var(--green); }
+  pre {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    line-height: 1.75;
+    padding: 1.2rem 1.5rem;
+    overflow-x: auto;
+    color: #c8d0e8;
+  }
+  .hl-tag { color: #e06c75; }
+  .hl-attr { color: #d19a66; }
+  .hl-val { color: #98c379; }
+  .hl-comment { color: #5c6370; font-style: italic; }
+  .hl-prop { color: #61afef; }
+  .hl-num { color: #c678dd; }
+  .hl-sel { color: var(--accent); }
+
+  /* ── STEPS ── */
+  .step {
+    display: flex; gap: 1.2rem;
+    margin-bottom: 1.5rem;
+    align-items: flex-start;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 2rem; height: 2rem;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: var(--mono); font-weight: 700;
+    font-size: 0.8rem;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 2px;
+    margin-top: 0.1rem;
+  }
+  .step-body h4 { font-size: 0.95rem; margin-bottom: 0.3rem; }
+  .step-body p { color: var(--muted); font-size: 0.88rem; line-height: 1.65; }
+
+  /* ── MISSIONS ── */
+  .mission {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 1rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .mission:hover { border-color: rgba(245,197,66,0.3); }
+  .mission.done {
+    border-color: rgba(61,214,140,0.3);
+    background: rgba(61,214,140,0.04);
+  }
+  .mission-check {
+    width: 1.4rem; height: 1.4rem;
+    border: 2px solid var(--muted);
+    border-radius: 2px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .mission.done .mission-check {
+    background: var(--green);
+    border-color: var(--green);
+    color: #000;
+  }
+  .mission-text { flex: 1; }
+  .mission-text strong { font-size: 0.9rem; display: block; margin-bottom: 0.15rem; }
+  .mission-text span { font-size: 0.8rem; color: var(--muted); }
+  .mission-xp {
+    font-family: var(--mono); font-size: 0.72rem;
+    color: var(--accent); background: rgba(245,197,66,0.08);
+    border: 1px solid rgba(245,197,66,0.2);
+    padding: 0.2rem 0.6rem; border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  /* ── CHECKLIST ── */
+  .checklist-item {
+    display: flex; align-items: flex-start; gap: 0.8rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    cursor: pointer;
+  }
+  .checklist-item:last-child { border-bottom: none; }
+  .check-box {
+    width: 1.1rem; height: 1.1rem;
+    border: 1.5px solid var(--muted);
+    border-radius: 2px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; margin-top: 0.15rem;
+    transition: all 0.2s;
+  }
+  .checklist-item.done .check-box {
+    background: var(--accent); border-color: var(--accent); color: #000;
+  }
+  .checklist-item.done .check-label { text-decoration: line-through; color: var(--muted); }
+  .check-label { font-size: 0.88rem; line-height: 1.5; }
+
+  /* ── ALERT/TIP BOXES ── */
+  .tip { background: rgba(61,214,140,0.06); border-left: 3px solid var(--green); padding: 0.9rem 1rem; border-radius: 0 4px 4px 0; margin: 1rem 0; }
+  .tip p { color: var(--text); font-size: 0.88rem; line-height: 1.6; }
+  .tip strong { color: var(--green); }
+  .warn { background: rgba(224,90,43,0.06); border-left: 3px solid var(--accent2); padding: 0.9rem 1rem; border-radius: 0 4px 4px 0; margin: 1rem 0; }
+  .warn p { color: var(--text); font-size: 0.88rem; line-height: 1.6; }
+  .warn strong { color: var(--accent2); }
+
+  /* ── FOLDER TREE ── */
+  .tree {
+    background: #080810;
+    border: 1px solid rgba(79,163,224,0.2);
+    border-radius: 6px;
+    padding: 1.2rem 1.5rem;
+    font-family: var(--mono); font-size: 0.82rem;
+    line-height: 2;
+    margin: 1rem 0;
+  }
+  .tree .folder { color: var(--blue); }
+  .tree .file { color: #98c379; }
+  .tree .arrow { color: var(--muted); }
+
+  /* ── EVALUATION TABLE ── */
+  table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+  th {
+    background: var(--surface2); padding: 0.7rem 1rem;
+    text-align: left; font-family: var(--mono);
+    font-size: 0.72rem; letter-spacing: 0.08em;
+    color: var(--accent); border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 0.7rem 1rem; font-size: 0.85rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: var(--muted);
+  }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* ── SCORE ── */
+  #score-display {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; gap: 1.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .score-num {
+    font-family: var(--mono); font-size: 2.5rem;
+    font-weight: 700; color: var(--accent);
+    line-height: 1;
+  }
+  .score-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+  .score-bar-wrap { flex: 1; min-width: 200px; }
+  .score-bar-track { height: 8px; background: var(--bg); border-radius: 4px; overflow: hidden; margin-top: 0.5rem; }
+  .score-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 4px; transition: width 0.6s; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-family: var(--mono); font-size: 0.7rem;
+    color: var(--muted); border-top: 1px solid var(--border);
+    position: relative; z-index: 1;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">📁 portfolio.html</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('visao-geral')">Visão Geral</button>
+    <button class="nav-tab" onclick="showSection('professor')">👨‍🏫 Professor</button>
+    <button class="nav-tab" onclick="showSection('aluno')">👨‍💻 Aluno</button>
+    <button class="nav-tab" onclick="showSection('missoes')">🎮 Missões</button>
+    <button class="nav-tab" onclick="showSection('avaliacao')">📝 Avaliação</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Portfólio de Aprendizagem · HTML5 + CSS</div>
+  <h1>Criação de <span>Website Estático</span><br>com HTML5 e CSS</h1>
+  <p>Aula prática completa com guia do professor, passo a passo para o aluno, missões gamificadas e critérios de avaliação.</p>
+  <div class="progress-bar-wrap">
+    <div class="progress-label">
+      <span>Progresso geral</span>
+      <span id="progress-pct">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+    <div class="xp-badges">
+      <span class="badge locked" id="badge1">🔒 HTML Iniciante</span>
+      <span class="badge locked" id="badge2">🔒 CSS Ninja</span>
+      <span class="badge locked" id="badge3">🔒 Flexbox Master</span>
+      <span class="badge locked" id="badge4">🔒 Projeto Completo</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ VISÃO GERAL ════════════════ -->
+<section id="visao-geral" class="section active">
+  <div class="section-title">📋 Visão <span>Geral</span></div>
+  <div class="section-sub">// o que você vai aprender e construir</div>
+
+  <div class="two-col">
+    <div class="card">
+      <h3><span class="icon">🎯</span> Objetivos</h3>
+      <ul>
+        <li>Estruturar páginas com HTML5 semântico</li>
+        <li>Estilizar com CSS moderno (Flexbox)</li>
+        <li>Criar layouts responsivos básicos</li>
+        <li>Organizar projetos web profissionalmente</li>
+        <li>Publicar um portfólio pessoal simples</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="icon">⏱️</span> Estrutura da Aula</h3>
+      <ul>
+        <li>Duração: ~3h (teoria + prática)</li>
+        <li>Nível: Iniciante / Intermediário</li>
+        <li>Pré-requisito: Noções básicas de informática</li>
+        <li>Ferramenta: VS Code + navegador</li>
+        <li>Metodologia: PBL (Project Based Learning)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="icon">🧱</span> Estrutura do Projeto</h3>
+      <div class="tree">
+        <div><span class="folder">📁 projeto-web/</span></div>
+        <div>&nbsp;&nbsp;<span class="arrow">├──</span> <span class="file">index.html</span></div>
+        <div>&nbsp;&nbsp;<span class="arrow">├──</span> <span class="folder">📁 css/</span></div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="arrow">└──</span> <span class="file">style.css</span></div>
+        <div>&nbsp;&nbsp;<span class="arrow">└──</span> <span class="folder">📁 images/</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="icon">🚀</span> Resultado Esperado</h3>
+      <p>Ao final, o aluno terá um <strong style="color:var(--accent)">website pessoal completo</strong> com: cabeçalho, menu de navegação, seções de conteúdo, rodapé estilizado e layout responsivo com Flexbox — pronto para publicação!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ PROFESSOR ════════════════ -->
+<section id="professor" class="section">
+  <div class="section-title">👨‍🏫 Guia do <span>Professor</span></div>
+  <div class="section-sub">// versão completa com didática e planejamento</div>
+
+  <div class="card">
+    <h3><span class="icon">🧠</span> Contextualização — Por que HTML5 Semântico?</h3>
+    <p>HTML semântico não é só "boas práticas" — é o que diferencia um dev amador de um profissional. Tags como <code style="color:var(--blue);background:var(--surface2);padding:0.1rem 0.4rem;border-radius:2px">&lt;main&gt;</code>, <code style="color:var(--blue);background:var(--surface2);padding:0.1rem 0.4rem;border-radius:2px">&lt;article&gt;</code> e <code style="color:var(--blue);background:var(--surface2);padding:0.1rem 0.4rem;border-radius:2px">&lt;section&gt;</code> melhoram SEO, acessibilidade para leitores de tela e manutenção de código.</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="icon">⚠️</span> Erros Comuns dos Alunos</h3>
+    <ul>
+      <li style="margin-bottom:0.5rem"><strong style="color:var(--accent2)">Usar &lt;div&gt; para tudo</strong> — Ensine: existe tag para cada coisa. &lt;nav&gt; para menus, &lt;header&gt; para cabeçalho.</li>
+      <li style="margin-bottom:0.5rem"><strong style="color:var(--accent2)">CSS no HTML (style="...")</strong> — Reforce o arquivo externo desde o início.</li>
+      <li style="margin-bottom:0.5rem"><strong style="color:var(--accent2)">Esquecer de fechar tags</strong> — Incentive o uso do Emmet no VS Code.</li>
+      <li style="margin-bottom:0.5rem"><strong style="color:var(--accent2)">Nomes de arquivos com espaço</strong> — Sempre <code style="color:var(--green)">style.css</code>, nunca <code style="color:var(--accent2)">meu estilo.css</code>.</li>
+      <li><strong style="color:var(--accent2)">Confundir margin e padding</strong> — Use a analogia: padding é o recheio, margin é a distância do vizinho.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="icon">🎮</span> Metodologia Ativa — Dinâmica em Sala</h3>
+    <ul>
+      <li style="margin-bottom:0.4rem"><strong>Duplas de programação:</strong> um "pilota" (digita), outro "navega" (revisa e sugere). Trocam a cada 15 min.</li>
+      <li style="margin-bottom:0.4rem"><strong>Missões com XP:</strong> cada funcionalidade concluída vale pontos (ver aba Missões).</li>
+      <li style="margin-bottom:0.4rem"><strong>Live coding:</strong> professor comete um erro de propósito e pede que os alunos encontrem.</li>
+      <li><strong>Galeria final:</strong> cada dupla apresenta o site em 2 minutos para a turma.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="icon">💡</span> Dicas Avançadas do Professor</h3>
+    <ul>
+      <li style="margin-bottom:0.4rem">Mostre o <strong style="color:var(--accent)">DevTools</strong> (F12) desde o início — inspecionar elementos é uma habilidade essencial.</li>
+      <li style="margin-bottom:0.4rem">Use o <strong style="color:var(--accent)">Emmet</strong>: digitar <code style="color:var(--blue);background:var(--surface2);padding:0.1rem 0.4rem;border-radius:2px">!</code> + Tab gera todo o boilerplate HTML.</li>
+      <li style="margin-bottom:0.4rem">Apresente o <strong style="color:var(--accent)">CSS Reset</strong> básico (*, box-sizing: border-box) antes de começar.</li>
+      <li>Fale sobre <strong style="color:var(--accent)">contraste de cores</strong> e acessibilidade — use o WebAIM Contrast Checker como exercício.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ════════════════ ALUNO ════════════════ -->
+<section id="aluno" class="section">
+  <div class="section-title">👨‍💻 Guia do <span>Aluno</span></div>
+  <div class="section-sub">// mão na massa, sem rodeios</div>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <h4>Prepare o Ambiente</h4>
+      <p>Instale o <a href="https://code.visualstudio.com" target="_blank" style="color:var(--blue)">VS Code</a>, crie a pasta <code style="color:var(--accent)">projeto-web</code>, e dentro dela crie os arquivos <code style="color:var(--green)">index.html</code> e <code style="color:var(--green)">css/style.css</code>.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <h4>Estrutura HTML5 Semântica</h4>
+      <p>Cole esse código no seu <code style="color:var(--green)">index.html</code>. Cada tag tem um propósito específico!</p>
+    </div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-header">
+      <span>index.html</span>
+      <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+    </div>
+    <pre id="code-html">&lt;!-- Declaração do tipo de documento --&gt;
+<span class="hl-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="hl-tag">&lt;html</span> <span class="hl-attr">lang=</span><span class="hl-val">"pt-BR"</span><span class="hl-tag">&gt;</span>
+
+<span class="hl-tag">&lt;head&gt;</span>
+  <span class="hl-tag">&lt;meta</span> <span class="hl-attr">charset=</span><span class="hl-val">"UTF-8"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;meta</span> <span class="hl-attr">name=</span><span class="hl-val">"viewport"</span> <span class="hl-attr">content=</span><span class="hl-val">"width=device-width, initial-scale=1.0"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;title&gt;</span>Meu Portfólio<span class="hl-tag">&lt;/title&gt;</span>
+  <span class="hl-tag">&lt;link</span> <span class="hl-attr">rel=</span><span class="hl-val">"stylesheet"</span> <span class="hl-attr">href=</span><span class="hl-val">"css/style.css"</span><span class="hl-tag">&gt;</span>
+<span class="hl-tag">&lt;/head&gt;</span>
+
+<span class="hl-tag">&lt;body&gt;</span>
+
+  <span class="hl-comment">&lt;!-- 🔝 Cabeçalho do site --&gt;</span>
+  <span class="hl-tag">&lt;header&gt;</span>
+    <span class="hl-tag">&lt;h1&gt;</span>Meu Nome<span class="hl-tag">&lt;/h1&gt;</span>
+    <span class="hl-tag">&lt;p&gt;</span>Desenvolvedor Web em formação 🚀<span class="hl-tag">&lt;/p&gt;</span>
+  <span class="hl-tag">&lt;/header&gt;</span>
+
+  <span class="hl-comment">&lt;!-- 🧭 Menu de navegação --&gt;</span>
+  <span class="hl-tag">&lt;nav&gt;</span>
+    <span class="hl-tag">&lt;ul&gt;</span>
+      <span class="hl-tag">&lt;li&gt;&lt;a</span> <span class="hl-attr">href=</span><span class="hl-val">"#sobre"</span><span class="hl-tag">&gt;</span>Sobre<span class="hl-tag">&lt;/a&gt;&lt;/li&gt;</span>
+      <span class="hl-tag">&lt;li&gt;&lt;a</span> <span class="hl-attr">href=</span><span class="hl-val">"#servicos"</span><span class="hl-tag">&gt;</span>Serviços<span class="hl-tag">&lt;/a&gt;&lt;/li&gt;</span>
+      <span class="hl-tag">&lt;li&gt;&lt;a</span> <span class="hl-attr">href=</span><span class="hl-val">"#contato"</span><span class="hl-tag">&gt;</span>Contato<span class="hl-tag">&lt;/a&gt;&lt;/li&gt;</span>
+    <span class="hl-tag">&lt;/ul&gt;</span>
+  <span class="hl-tag">&lt;/nav&gt;</span>
+
+  <span class="hl-comment">&lt;!-- 📄 Conteúdo principal --&gt;</span>
+  <span class="hl-tag">&lt;main&gt;</span>
+
+    <span class="hl-tag">&lt;section</span> <span class="hl-attr">id=</span><span class="hl-val">"sobre"</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;h2&gt;</span>Sobre Mim<span class="hl-tag">&lt;/h2&gt;</span>
+      <span class="hl-tag">&lt;p&gt;</span>Sou estudante apaixonado por tecnologia...<span class="hl-tag">&lt;/p&gt;</span>
+    <span class="hl-tag">&lt;/section&gt;</span>
+
+    <span class="hl-tag">&lt;section</span> <span class="hl-attr">id=</span><span class="hl-val">"servicos"</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;h2&gt;</span>Serviços<span class="hl-tag">&lt;/h2&gt;</span>
+      <span class="hl-tag">&lt;article&gt;</span>
+        <span class="hl-tag">&lt;h3&gt;</span>Design Web<span class="hl-tag">&lt;/h3&gt;</span>
+        <span class="hl-tag">&lt;p&gt;</span>Criação de layouts modernos.<span class="hl-tag">&lt;/p&gt;</span>
+      <span class="hl-tag">&lt;/article&gt;</span>
+    <span class="hl-tag">&lt;/section&gt;</span>
+
+    <span class="hl-tag">&lt;section</span> <span class="hl-attr">id=</span><span class="hl-val">"contato"</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;h2&gt;</span>Contato<span class="hl-tag">&lt;/h2&gt;</span>
+      <span class="hl-tag">&lt;p&gt;</span>email@exemplo.com<span class="hl-tag">&lt;/p&gt;</span>
+    <span class="hl-tag">&lt;/section&gt;</span>
+
+  <span class="hl-tag">&lt;/main&gt;</span>
+
+  <span class="hl-comment">&lt;!-- 🔻 Rodapé --&gt;</span>
+  <span class="hl-tag">&lt;footer&gt;</span>
+    <span class="hl-tag">&lt;p&gt;</span>© 2025 Meu Nome. Todos os direitos reservados.<span class="hl-tag">&lt;/p&gt;</span>
+  <span class="hl-tag">&lt;/footer&gt;</span>
+
+<span class="hl-tag">&lt;/body&gt;</span>
+<span class="hl-tag">&lt;/html&gt;</span></pre>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <h4>Estilização CSS com Flexbox</h4>
+      <p>Cole esse código no seu <code style="color:var(--green)">css/style.css</code>. Flexbox é a chave para layouts modernos!</p>
+    </div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-header">
+      <span>css/style.css</span>
+      <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+    </div>
+    <pre><span class="hl-comment">/* Reset básico — sempre inclua! */</span>
+<span class="hl-sel">* </span>{
+  <span class="hl-prop">margin</span>: <span class="hl-num">0</span>;
+  <span class="hl-prop">padding</span>: <span class="hl-num">0</span>;
+  <span class="hl-prop">box-sizing</span>: border-box;
+}
+
+<span class="hl-comment">/* Variáveis de cor — fácil de personalizar */</span>
+<span class="hl-sel">:root </span>{
+  <span class="hl-prop">--cor-primaria</span>: <span class="hl-num">#2c3e50</span>;
+  <span class="hl-prop">--cor-destaque</span>: <span class="hl-num">#3498db</span>;
+  <span class="hl-prop">--cor-fundo</span>:    <span class="hl-num">#f5f5f5</span>;
+  <span class="hl-prop">--cor-texto</span>:    <span class="hl-num">#333333</span>;
+}
+
+<span class="hl-sel">body </span>{
+  <span class="hl-prop">font-family</span>: Arial, sans-serif;
+  <span class="hl-prop">background</span>: var(--cor-fundo);
+  <span class="hl-prop">color</span>: var(--cor-texto);
+}
+
+<span class="hl-comment">/* 🔝 Cabeçalho com Flexbox */</span>
+<span class="hl-sel">header </span>{
+  <span class="hl-prop">background</span>: var(--cor-primaria);
+  <span class="hl-prop">color</span>: white;
+  <span class="hl-prop">display</span>: flex;
+  <span class="hl-prop">flex-direction</span>: column;
+  <span class="hl-prop">align-items</span>: center;
+  <span class="hl-prop">padding</span>: <span class="hl-num">3rem 1rem</span>;
+  <span class="hl-prop">text-align</span>: center;
+}
+
+<span class="hl-comment">/* 🧭 Menu horizontal com Flexbox */</span>
+<span class="hl-sel">nav </span>{
+  <span class="hl-prop">background</span>: var(--cor-destaque);
+  <span class="hl-prop">padding</span>: <span class="hl-num">0 1rem</span>;
+}
+<span class="hl-sel">nav ul </span>{
+  <span class="hl-prop">list-style</span>: none;
+  <span class="hl-prop">display</span>: flex;        <span class="hl-comment">/* Flexbox para menu em linha */</span>
+  <span class="hl-prop">gap</span>: <span class="hl-num">0</span>;
+}
+<span class="hl-sel">nav a </span>{
+  <span class="hl-prop">display</span>: block;
+  <span class="hl-prop">color</span>: white;
+  <span class="hl-prop">text-decoration</span>: none;
+  <span class="hl-prop">padding</span>: <span class="hl-num">1rem 1.5rem</span>;
+  <span class="hl-prop">transition</span>: background 0.2s;
+}
+<span class="hl-sel">nav a:hover </span>{ <span class="hl-prop">background</span>: rgba(0,0,0,0.15); }
+
+<span class="hl-comment">/* 📄 Conteúdo principal */</span>
+<span class="hl-sel">main </span>{
+  <span class="hl-prop">max-width</span>: <span class="hl-num">960px</span>;
+  <span class="hl-prop">margin</span>: <span class="hl-num">2rem auto</span>;
+  <span class="hl-prop">padding</span>: <span class="hl-num">0 1rem</span>;
+}
+<span class="hl-sel">section </span>{
+  <span class="hl-prop">background</span>: white;
+  <span class="hl-prop">padding</span>: <span class="hl-num">2rem</span>;
+  <span class="hl-prop">border-radius</span>: <span class="hl-num">8px</span>;
+  <span class="hl-prop">margin-bottom</span>: <span class="hl-num">1.5rem</span>;
+  <span class="hl-prop">box-shadow</span>: 0 2px 8px rgba(0,0,0,0.08);
+}
+<span class="hl-sel">section h2 </span>{
+  <span class="hl-prop">color</span>: var(--cor-destaque);
+  <span class="hl-prop">margin-bottom</span>: <span class="hl-num">1rem</span>;
+}
+
+<span class="hl-comment">/* 🔻 Rodapé */</span>
+<span class="hl-sel">footer </span>{
+  <span class="hl-prop">background</span>: var(--cor-primaria);
+  <span class="hl-prop">color</span>: rgba(255,255,255,0.6);
+  <span class="hl-prop">text-align</span>: center;
+  <span class="hl-prop">padding</span>: <span class="hl-num">1.5rem</span>;
+  <span class="hl-prop">font-size</span>: <span class="hl-num">0.85rem</span>;
+}</pre>
+  </div>
+
+  <div class="tip">
+    <p><strong>💡 Dica:</strong> No VS Code, use o atalho <strong>Alt+Shift+F</strong> para formatar o código automaticamente. Instale a extensão <strong>Live Server</strong> para ver o site atualizar em tempo real!</p>
+  </div>
+
+  <div class="warn">
+    <p><strong>⚠️ Atenção:</strong> O link do CSS no HTML deve ser <code style="background:rgba(224,90,43,0.1);padding:0.1rem 0.4rem;border-radius:2px">href="css/style.css"</code> — o caminho precisa ser exatamente igual ao nome da pasta e arquivo que você criou.</p>
+  </div>
+</section>
+
+<!-- ════════════════ MISSÕES ════════════════ -->
+<section id="missoes" class="section">
+  <div class="section-title">🎮 <span>Missões</span> XP</div>
+  <div class="section-sub">// clique para marcar como concluída e ganhar XP</div>
+
+  <div id="score-display">
+    <div>
+      <div class="score-num" id="xp-total">0</div>
+      <div class="score-label">XP Total</div>
+    </div>
+    <div class="score-bar-wrap">
+      <div style="font-family:var(--mono);font-size:0.72rem;color:var(--muted)">Nível: <span id="nivel-text">Iniciante</span></div>
+      <div class="score-bar-track">
+        <div class="score-bar-fill" id="score-bar" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="missions-list">
+    <div class="mission" onclick="toggleMission(this, 10)" data-xp="10">
+      <div class="mission-check"></div>
+      <div class="mission-text">
+        <strong>🛠️ Ambiente Configurado</strong>
+        <span>Instalar VS Code e criar a estrutura de pastas do projeto</span>
+      </div>
+      <div class="mission-xp">+10 XP</div>
+    </div>
+    <div class="mission" onclick="toggleMission(this, 15)" data-xp="15">
+      <div class="mission-check"></div>
+      <div class="mission-text">
+        <strong>📄 Primeiro HTML</strong>
+        <span>Criar o index.html com estrutura HTML5 completa e tags semânticas</span>
+      </div>
+      <div class="mission-xp">+15 XP</div>
+    </div>
+    <div class="mission" onclick="toggleMission(this, 15)" data-xp="15">
+      <div class="mission-check"></div>
+      <div class="mission-text">
+        <strong>🎨 CSS Conectado</strong>
+        <span>Criar o style.css e vinculá-lo corretamente ao HTML</span>
+      </div>
+      <div class="mission-xp">+15 XP</div>
+    </div>
+    <div class="mission" onclick="toggleMission(this, 20)" data-xp="20">
+      <div class="mission-check"></div>
+      <div class="mission-text">
+        <strong>🧭 Menu Funcional</strong>
+        <span>Criar o nav com links que navegam até as seções da página</span>
+      </div>
+      <div class="mission-xp">+20 XP</div>
+    </div>
+    <div class="mission" onclick="toggleMission(this, 20)" data-xp="20">
+      <div class="mission-check"></div>
+      <div class="mission-text">
+        <strong>📦 Flexbox Ativado</strong>
+        <span>Usar display: flex em pelo menos 2 elementos diferentes</span>
+      </div>
+      <div class="mission-xp">+20 XP</div>
+    </div>
+    <div class="mission" onclick="toggleMission(this, 15)" data-xp="15">
+      <div class="mission-check"></div>
+      <div class="mission-text">
+        <strong>🖼️ Imagem Inserida</strong>
+        <span>Adicionar uma imagem com alt text descritivo (acessibilidade!)</span>
+      </div>
+      <div class="mission-xp">+15 XP</div>
+    </div>
+    <div class="mission" onclick="toggleMission(this, 15)" data-xp="15">
+      <div class="mission-check"></div>
+      <div class="mission-text">
+        <strong>🎨 Cores Personalizadas</strong>
+        <span>Alterar as variáveis CSS com seu esquema de cores preferido</span>
+      </div>
+      <div class="mission-xp">+15 XP</div>
+    </div>
+    <div class="mission" onclick="toggleMission(this, 20)" data-xp="20">
+      <div class="mission-check"></div>
+      <div class="mission-text">
+        <strong>📱 Layout Responsivo</strong>
+        <span>Adicionar pelo menos 1 media query para telas menores</span>
+      </div>
+      <div class="mission-xp">+20 XP</div>
+    </div>
+    <div class="mission" onclick="toggleMission(this, 30)" data-xp="30">
+      <div class="mission-check"></div>
+      <div class="mission-text">
+        <strong>🏆 Desafio Final</strong>
+        <span>Site pessoal completo com tema livre — ao menos 3 seções, CSS próprio e imagem</span>
+      </div>
+      <div class="mission-xp">+30 XP</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ AVALIAÇÃO ════════════════ -->
+<section id="avaliacao" class="section">
+  <div class="section-title">📝 Critérios de <span>Avaliação</span></div>
+  <div class="section-sub">// atividade avaliativa — desafio final</div>
+
+  <div class="card">
+    <h3><span class="icon">🏁</span> Desafio Final — Portfólio Pessoal</h3>
+    <p style="margin-bottom:1rem">Crie um site pessoal com tema livre (portfólio, blog, empresa fictícia...) que demonstre tudo o que você aprendeu. Personalize cada detalhe!</p>
+    <div class="tip">
+      <p><strong>✅ O site deve ter:</strong> cabeçalho com seu nome, menu de navegação, mínimo 3 seções (Sobre, Projetos, Contato), ao menos 1 imagem, rodapé, e CSS com Flexbox.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="icon">📊</span> Tabela de Avaliação</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Critério</th>
+          <th>Pontos</th>
+          <th>O que verificar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>HTML5 Semântico</td><td style="color:var(--accent)">20 pts</td><td>Uso correto de header, nav, main, section, footer</td></tr>
+        <tr><td>CSS Externo & Organização</td><td style="color:var(--accent)">15 pts</td><td>Arquivo separado, comentários, variáveis</td></tr>
+        <tr><td>Flexbox</td><td style="color:var(--accent)">20 pts</td><td>Layout com flexbox em pelo menos 2 elementos</td></tr>
+        <tr><td>Design & Criatividade</td><td style="color:var(--accent)">20 pts</td><td>Identidade visual própria, harmonia de cores</td></tr>
+        <tr><td>Responsividade</td><td style="color:var(--accent)">15 pts</td><td>Media query, adaptação para mobile</td></tr>
+        <tr><td>Conteúdo & Imagens</td><td style="color:var(--accent)">10 pts</td><td>Textos claros, imagens com alt text</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3><span class="icon">✅</span> Checklist do Aluno — Antes de Entregar</h3>
+    <div id="checklist">
+      <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-label">Todos os arquivos estão na pasta correta (index.html, css/style.css, images/)</span></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-label">O CSS está em arquivo externo (sem style="" embutido no HTML)</span></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-label">Usei tags semânticas: header, nav, main, section, footer</span></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-label">O menu de navegação funciona e leva às seções corretas</span></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-label">Usei Flexbox em pelo menos 2 lugares</span></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-label">Todas as imagens têm atributo alt preenchido</span></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-label">O site abre corretamente no navegador sem erros</span></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-label">Testei em uma janela menor (responsividade básica)</span></div>
+      <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box"></div><span class="check-label">O código está identado e organizado</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Portfólio de Aprendizagem · HTML5 + CSS · criado pelo Professor Jean Holguim · 24/03/2026</p>
+</footer>
+
+<script>
+  // ── NAV TABS ──
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // ── COPY CODE ──
+  function copyCode(btn) {
+    const pre = btn.closest('.code-block').querySelector('pre');
+    const text = pre.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copiado!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+
+  // ── MISSIONS ──
+  let totalXP = 0;
+  const maxXP = 160;
+
+  function toggleMission(el, xp) {
+    const wasDone = el.classList.contains('done');
+    el.classList.toggle('done');
+    const check = el.querySelector('.mission-check');
+    if (!wasDone) { check.innerHTML = '✓'; totalXP += xp; }
+    else { check.innerHTML = ''; totalXP -= xp; }
+    updateScore();
+  }
+
+  function updateScore() {
+    document.getElementById('xp-total').textContent = totalXP;
+    const pct = Math.min(100, Math.round((totalXP / maxXP) * 100));
+    document.getElementById('score-bar').style.width = pct + '%';
+
+    let nivel = 'Iniciante';
+    if (pct >= 25) nivel = 'Básico 🌱';
+    if (pct >= 50) nivel = 'Intermediário ⚡';
+    if (pct >= 75) nivel = 'Avançado 🔥';
+    if (pct >= 100) nivel = 'MESTRE 🏆';
+    document.getElementById('nivel-text').textContent = nivel;
+
+    // progress bar no hero
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-pct').textContent = pct + '%';
+
+    // badges
+    if (pct >= 25) unlockBadge('badge1', '🌱 HTML Iniciante');
+    if (pct >= 50) unlockBadge('badge2', '🎨 CSS Ninja');
+    if (pct >= 75) unlockBadge('badge3', '📦 Flexbox Master');
+    if (pct >= 100) unlockBadge('badge4', '🏆 Projeto Completo');
+  }
+
+  function unlockBadge(id, label) {
+    const b = document.getElementById(id);
+    if (b.classList.contains('locked')) {
+      b.classList.remove('locked');
+      b.classList.add('earned');
+      b.textContent = label;
+    }
+  }
+
+  // ── CHECKLIST ──
+  function toggleCheck(el) {
+    el.classList.toggle('done');
+    el.querySelector('.check-box').innerHTML = el.classList.contains('done') ? '✓' : '';
+  }
+</script>
+</body>
+</html>
